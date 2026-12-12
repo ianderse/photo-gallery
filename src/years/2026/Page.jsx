@@ -163,6 +163,70 @@ function Clip({ src, poster, alt }) {
   );
 }
 
+// The picture (or clip) inside the viewer. Album tracks with an `original` cover
+// swap between Zoe's version and the real one when the picture is clicked.
+// Keyed by track, so it always opens on Zoe's version.
+function LightboxFigure({ track }) {
+  const [showOriginal, setShowOriginal] = useState(false);
+  const alt = `${content.name} — ${track.title}`;
+  const canSwap = Boolean(track.original);
+
+  const media = track.video ? (
+    <video
+      className="tm-lightbox__media"
+      src={track.video}
+      poster={track.image}
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label={alt}
+    />
+  ) : (
+    <img className="tm-lightbox__media" src={track.image} alt={alt} />
+  );
+
+  return (
+    <Motion.figure
+      className="tm-lightbox__figure"
+      onClick={(e) => e.stopPropagation()}
+      initial={{ scale: 0.96, y: 12 }}
+      animate={{ scale: 1, y: 0 }}
+      exit={{ scale: 0.96, y: 12 }}
+      transition={{ duration: 0.3, ease }}
+    >
+      {canSwap ? (
+        <button
+          type="button"
+          className={`tm-lightbox__swap${showOriginal ? ' is-original' : ''}`}
+          onClick={() => setShowOriginal((v) => !v)}
+          aria-label={showOriginal ? 'Show Zoe’s version' : 'Show the original cover'}
+        >
+          {media}
+          <img className="tm-lightbox__original" src={track.original} alt={`${track.title} — original cover`} />
+        </button>
+      ) : (
+        media
+      )}
+      <figcaption className="tm-lightbox__caption">
+        <span className="tm-track__no">{track.no}</span>
+        <strong>{track.title}</strong>
+        <span className="tm-lightbox__credit">{track.credit}</span>
+      </figcaption>
+      {canSwap && (
+        <div className="tm-lightbox__toggle" role="group" aria-label="Which cover">
+          <button type="button" aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)}>
+            Zoe’s version
+          </button>
+          <button type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal(true)}>
+            The original
+          </button>
+        </div>
+      )}
+    </Motion.figure>
+  );
+}
+
 // Full-size view of a track's picture or clip. Esc, the close button or a click on
 // the backdrop closes it; page scroll is locked while it's open.
 function Lightbox({ track, onClose }) {
@@ -200,34 +264,7 @@ function Lightbox({ track, onClose }) {
           <button ref={closeRef} type="button" className="tm-lightbox__close" onClick={onClose} aria-label="Close">
             &times;
           </button>
-          <Motion.figure
-            className="tm-lightbox__figure"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ scale: 0.96, y: 12 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.96, y: 12 }}
-            transition={{ duration: 0.3, ease }}
-          >
-            {track.video ? (
-              <video
-                className="tm-lightbox__media"
-                src={track.video}
-                poster={track.image}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label={`${content.name} — ${track.title}`}
-              />
-            ) : (
-              <img className="tm-lightbox__media" src={track.image} alt={`${content.name} — ${track.title}`} />
-            )}
-            <figcaption className="tm-lightbox__caption">
-              <span className="tm-track__no">{track.no}</span>
-              <strong>{track.title}</strong>
-              <span>{track.credit}</span>
-            </figcaption>
-          </Motion.figure>
+          <LightboxFigure key={track.no} track={track} />
         </Motion.div>
       )}
     </AnimatePresence>

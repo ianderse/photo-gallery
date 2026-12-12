@@ -5,6 +5,8 @@
  * photos:  real snapshots for the strip under the film — { src, alt }.
  *          Empty = numbered placeholders. Put files in /public/2026/photos/real/.
  * tracks:  the alternating picture + description sections (same pattern as 2025).
+ *          `original` is the real album cover; in the full-size viewer, clicking
+ *          the picture swaps between Zoe's version and the original.
  * sideB:   "Odd jobs" — landscape stills of Zoe's careers, shown after the album.
  *          Any track may add `video: '/2026/clips/name.mp4'` — a short muted loop
  *          that plays in place of the still (the still becomes its poster).
@@ -27,6 +29,7 @@ const content = {
     {
       no: '02',
       image: '/2026/photos/dark-side.jpg',
+      original: '/2026/originals/dark-side.jpg',
       title: 'The Dark Side of the Moon',
       credit: 'after Pink Floyd, 1973',
       description:
@@ -35,6 +38,7 @@ const content = {
     {
       no: '03',
       image: '/2026/photos/abbey-road.jpg',
+      original: '/2026/originals/abbey-road.jpg',
       title: 'Abbey Road',
       credit: 'after The Beatles, 1969',
       description:
@@ -43,6 +47,7 @@ const content = {
     {
       no: '04',
       image: '/2026/photos/purple-rain.jpg',
+      original: '/2026/originals/purple-rain.jpg',
       title: 'Purple Rain',
       credit: 'after Prince, 1984',
       description:
@@ -51,6 +56,7 @@ const content = {
     {
       no: '05',
       image: '/2026/photos/london-calling.jpg',
+      original: '/2026/originals/london-calling.jpg',
       title: 'London Calling',
       credit: 'after The Clash, 1979',
       description:
@@ -59,6 +65,7 @@ const content = {
     {
       no: '06',
       image: '/2026/photos/ramones.jpg',
+      original: '/2026/originals/ramones.jpg',
       title: 'Ramones',
       credit: 'after the Ramones, 1976',
       description:
@@ -67,6 +74,7 @@ const content = {
     {
       no: '07',
       image: '/2026/photos/aladdin-sane.jpg',
+      original: '/2026/originals/aladdin-sane.jpg',
       title: 'Aladdin Sane',
       credit: 'after David Bowie, 1973',
       description:
@@ -75,6 +83,7 @@ const content = {
     {
       no: '08',
       image: '/2026/photos/queen-ii.jpg',
+      original: '/2026/originals/queen-ii.jpg',
       title: 'Queen II',
       credit: 'after Queen, 1974',
       description:
@@ -83,6 +92,7 @@ const content = {
     {
       no: '09',
       image: '/2026/photos/thriller.jpg',
+      original: '/2026/originals/thriller.jpg',
       title: 'Thriller',
       credit: 'after Michael Jackson, 1982',
       description: 'Zoe recreated the Thriller cover with a real tiger cub. The cub was nervous. Zoe was not.',
