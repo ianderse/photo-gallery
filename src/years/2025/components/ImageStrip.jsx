@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import ImageModal from './ImageModal';
 import './ImageStrip.css';
 
@@ -33,7 +33,7 @@ function ImageStrip({ items }) {
             const thumbnailSrc = isVideoMedia && item.poster ? item.poster : item.image;
 
             return (
-              <motion.div
+              <Motion.div
                 key={item.id || index}
                 className="image-strip__item"
                 whileHover={{ scale: 1.05 }}
@@ -63,7 +63,7 @@ function ImageStrip({ items }) {
                     <path d="m21 21-4.35-4.35" />
                   </svg>
                 </div>
-              </motion.div>
+              </Motion.div>
             );
           })}
         </div>

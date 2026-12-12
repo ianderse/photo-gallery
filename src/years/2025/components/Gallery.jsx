@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 import ImageStrip from './ImageStrip';
 import './Gallery.css';
 
@@ -13,25 +13,14 @@ function isVideo(src) {
 function GalleryItem({ item, isReversed, userHasScrolled }) {
   const ref = useRef(null);
   const videoRef = useRef(null);
-  const [showControls, setShowControls] = useState(false); // Hide controls initially, show if autoplay fails
-  const [isMobile, setIsMobile] = useState(false);
+  const isVideoMedia = isVideo(item.image);
+  // Detected once on first render. Mobile autoplay is unreliable, so mobile videos start with controls.
+  const [isMobile] = useState(
+    () => typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent),
+  );
+  const [showControls, setShowControls] = useState(() => isMobile && isVideoMedia);
   const isInView = useInView(ref, { once: false, amount: 0.33 });
   const isInViewOnce = useInView(ref, { once: true, margin: "-100px" });
-  const isVideoMedia = isVideo(item.image);
-
-  // Detect mobile on client side only
-  useEffect(() => {
-    const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    setIsMobile(mobile);
-    console.log('Is mobile:', mobile);
-    // Show controls on mobile initially since autoplay is unreliable
-    if (mobile && isVideoMedia) {
-      setShowControls(true);
-    }
-    if (isVideoMedia) {
-      console.log('Video item.image:', item.image);
-    }
-  }, [isVideoMedia]);
 
   // Handle video autoplay based on visibility
   useEffect(() => {
@@ -72,11 +61,6 @@ function GalleryItem({ item, isReversed, userHasScrolled }) {
         video.load();
       }
 
-      // On mobile, always show controls and try to play anyway
-      if (isMobile) {
-        setShowControls(true);
-      }
-
       // Function to attempt play with better error handling
       const attemptPlay = () => {
         const playPromise = video.play();
@@ -85,10 +69,6 @@ function GalleryItem({ item, isReversed, userHasScrolled }) {
           playPromise
             .then(() => {
               console.log('Video playing successfully');
-              // On successful autoplay on mobile, we can hide controls
-              if (isMobile && !showControls) {
-                setShowControls(false);
-              }
             })
             .catch((error) => {
               console.log('Autoplay prevented:', error.name, error.message);
@@ -151,7 +131,7 @@ function GalleryItem({ item, isReversed, userHasScrolled }) {
       ref={ref}
       className={`gallery-item ${isReversed ? 'gallery-item--reversed' : ''}`}
     >
-      <motion.div 
+      <Motion.div 
         className="gallery-item__image-container"
         initial="hidden"
         animate={isInViewOnce ? "visible" : "hidden"}
@@ -183,9 +163,9 @@ function GalleryItem({ item, isReversed, userHasScrolled }) {
             />
           )}
         </div>
-      </motion.div>
+      </Motion.div>
 
-      <motion.div 
+      <Motion.div 
         className="gallery-item__content"
         initial="hidden"
         animate={isInViewOnce ? "visible" : "hidden"}
@@ -193,7 +173,7 @@ function GalleryItem({ item, isReversed, userHasScrolled }) {
       >
         <h2 className="gallery-item__title">{item.title}</h2>
         <p className="gallery-item__description">{item.description}</p>
-      </motion.div>
+      </Motion.div>
     </section>
   );
 }

@@ -166,6 +166,7 @@ const content = {
     {
       no: '11',
       image: '/2026/photos/blue-wave.jpg',
+      video: '/2026/clips/blue-wave.mp4',
       title: 'The Big Wave',
       credit: 'live from the winter swell',
       description:
