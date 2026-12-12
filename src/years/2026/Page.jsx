@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion as Motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { pastYears } from '../index';
 import content from './content';
 import './Page.css';
@@ -163,7 +163,78 @@ function Clip({ src, poster, alt }) {
   );
 }
 
-function Track({ track, flip, wide }) {
+// Full-size view of a track's picture or clip. Esc, the close button or a click on
+// the backdrop closes it; page scroll is locked while it's open.
+function Lightbox({ track, onClose }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!track) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [track, onClose]);
+
+  return (
+    <AnimatePresence>
+      {track && (
+        <Motion.div
+          className="tm-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={track.title}
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <button ref={closeRef} type="button" className="tm-lightbox__close" onClick={onClose} aria-label="Close">
+            &times;
+          </button>
+          <Motion.figure
+            className="tm-lightbox__figure"
+            onClick={(e) => e.stopPropagation()}
+            initial={{ scale: 0.96, y: 12 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.96, y: 12 }}
+            transition={{ duration: 0.3, ease }}
+          >
+            {track.video ? (
+              <video
+                className="tm-lightbox__media"
+                src={track.video}
+                poster={track.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={`${content.name} — ${track.title}`}
+              />
+            ) : (
+              <img className="tm-lightbox__media" src={track.image} alt={`${content.name} — ${track.title}`} />
+            )}
+            <figcaption className="tm-lightbox__caption">
+              <span className="tm-track__no">{track.no}</span>
+              <strong>{track.title}</strong>
+              <span>{track.credit}</span>
+            </figcaption>
+          </Motion.figure>
+        </Motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function Track({ track, flip, wide, onOpen }) {
   const discShift = flip ? '-26%' : '26%';
   return (
     <article className={`tm-track${flip ? ' tm-track--flip' : ''}${wide ? ' tm-track--wide' : ''}`}>
@@ -184,11 +255,18 @@ function Track({ track, flip, wide }) {
             transition={{ duration: 1.1, delay: 0.35, ease }}
           />
         )}
-        {track.video ? (
-          <Clip src={track.video} poster={track.image} alt={`${content.name} — ${track.title}`} />
-        ) : (
-          <img className="tm-track__img" src={track.image} alt={`${content.name} — ${track.title}`} loading="lazy" />
-        )}
+        <button
+          type="button"
+          className="tm-track__open"
+          onClick={() => onOpen(track)}
+          aria-label={`View ${track.title} full size`}
+        >
+          {track.video ? (
+            <Clip src={track.video} poster={track.image} alt={`${content.name} — ${track.title}`} />
+          ) : (
+            <img className="tm-track__img" src={track.image} alt={`${content.name} — ${track.title}`} loading="lazy" />
+          )}
+        </button>
       </Motion.div>
       <Motion.div
         className="tm-track__text"
@@ -206,7 +284,7 @@ function Track({ track, flip, wide }) {
   );
 }
 
-function Side({ label, title, items, wide, offset = 0 }) {
+function Side({ label, title, items, wide, offset = 0, onOpen }) {
   return (
     <section className="tm-side">
       <div className="tm-side__head">
@@ -214,7 +292,7 @@ function Side({ label, title, items, wide, offset = 0 }) {
         <h2>{title}</h2>
       </div>
       {items.map((track, i) => (
-        <Track key={track.no} track={track} flip={(i + offset) % 2 === 1} wide={wide} />
+        <Track key={track.no} track={track} flip={(i + offset) % 2 === 1} wide={wide} onOpen={onOpen} />
       ))}
     </section>
   );
@@ -244,6 +322,9 @@ function Footer() {
 }
 
 export default function Page2026() {
+  const [open, setOpen] = useState(null);
+  const close = useCallback(() => setOpen(null), []);
+
   useEffect(() => {
     document.title = `${content.title} — Holiday ${content.year}`;
   }, []);
@@ -253,17 +334,19 @@ export default function Page2026() {
       <Hero />
       <main>
         <Snapshots photos={content.photos} />
-        <Side label="The album" title="Liner notes" items={content.tracks} />
-        <Side label="Side B" title="Odd jobs" items={content.sideB} wide offset={content.tracks.length} />
+        <Side label="The album" title="Liner notes" items={content.tracks} onOpen={setOpen} />
+        <Side label="Side B" title="Odd jobs" items={content.sideB} wide offset={content.tracks.length} onOpen={setOpen} />
         <Side
           label="Bonus tracks"
           title="Also this year"
           items={content.bonus}
           wide
           offset={content.tracks.length + content.sideB.length}
+          onOpen={setOpen}
         />
       </main>
       <Footer />
+      <Lightbox track={open} onClose={close} />
     </div>
   );
 }
