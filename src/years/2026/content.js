@@ -5,8 +5,10 @@
  * photos:  real snapshots for the strip under the film — { src, alt }.
  *          Empty = numbered placeholders. Put files in /public/2026/photos/real/.
  * tracks:  the alternating picture + description sections (same pattern as 2025).
- *          `no` matches the track listing on the printed card.
- * bonus:   extra stills (landscape) shown after the album tracks.
+ * sideB:   "Odd jobs" — landscape stills of Zoe's careers, shown after the album.
+ *          Any track may add `video: '/2026/clips/name.mp4'` — a short muted loop
+ *          that plays in place of the still (the still becomes its poster).
+ * bonus:   extra stills (landscape) shown last.
  */
 const content = {
   year: 2026,
@@ -86,6 +88,80 @@ const content = {
       description: 'Zoe recreated the Thriller cover with a real tiger cub. The cub was nervous. Zoe was not.',
     },
   ],
+  sideB: [
+    {
+      no: 'B1',
+      image: '/2026/stills/air-traffic-controller.jpg',
+      video: '/2026/clips/air-traffic-controller.mp4',
+      title: 'Air Traffic Control',
+      credit: 'the tower, evening shift',
+      description:
+        'Zoe worked an evening shift in the control tower and cleared an entire squadron of paper aeroplanes for landing. All of them touched down safely, most of them on the runway.',
+    },
+    {
+      no: 'B2',
+      image: '/2026/stills/astronaut.jpg',
+      video: '/2026/clips/astronaut.mp4',
+      title: 'Mission Specialist',
+      credit: 'low Earth orbit',
+      description:
+        'Zoe became the youngest person ever to visit the International Space Station, where she discovered that Cheerios float. She now refuses to eat them any other way.',
+    },
+    {
+      no: 'B3',
+      image: '/2026/stills/chess-vs-teddy.jpg',
+      video: '/2026/clips/chess-vs-teddy.mp4',
+      title: 'The Warm-Up',
+      credit: 'vs. Teddy, exhibition match',
+      description:
+        'To prepare for the big one, Zoe played her toughest regular opponent. Teddy has never won a game, but he has never resigned one either.',
+    },
+    {
+      no: 'B4',
+      image: '/2026/stills/chess-vs-magnus.jpg',
+      video: '/2026/clips/chess-vs-magnus.mp4',
+      title: 'The Championship',
+      credit: 'vs. Magnus Carlsen',
+      description:
+        'Then came the world number one. Zoe opened with a move nobody had seen before: she ate a pawn. Magnus has been thinking about it ever since.',
+    },
+    {
+      no: 'B5',
+      image: '/2026/stills/conductor.jpg',
+      video: '/2026/clips/conductor.mp4',
+      title: 'Opus for Pots and Pans',
+      credit: 'conducted with a wooden spoon',
+      description:
+        'Zoe led the kitchen percussion section through a ninety-second symphony in pots and pans. It received a standing ovation from the dog. The neighbours have asked that there be no encore.',
+    },
+    {
+      no: 'B6',
+      image: '/2026/stills/food-critic.jpg',
+      video: '/2026/clips/food-critic.mp4',
+      title: 'The Review',
+      credit: 'one star, toast',
+      description:
+        "Zoe was sent to review the city's finest restaurant. She ordered the toast, sent it back twice, and filed a one-word review: 'more.'",
+    },
+    {
+      no: 'B7',
+      image: '/2026/stills/sommelier.jpg',
+      video: '/2026/clips/sommelier.mp4',
+      title: 'The Cellar',
+      credit: 'vintage: this morning',
+      description:
+        'Appointed head sommelier, Zoe tasted her way through the entire cellar before selecting the house pour: whole milk. Notes of milk, with a long milk finish.',
+    },
+    {
+      no: 'B8',
+      image: '/2026/stills/heist.jpg',
+      video: '/2026/clips/heist.mp4',
+      title: 'The Cookie Job',
+      credit: 'midnight, the kitchen',
+      description:
+        'Zoe slipped through the laser grid in bare feet to reach the cookie jar. The getaway was clean. The crumbs were not.',
+    },
+  ],
   bonus: [
     {
       no: '11',
@@ -105,11 +181,19 @@ const content = {
     },
     {
       no: '13',
-      image: '/2026/photos/arsenal-header.jpg',
+      image: '/2026/stills/arsenal-header-jump.jpg',
       title: 'The Header',
       credit: 'Arsenal 1, Chelsea 0',
       description:
         'On her debut against Chelsea, Zoe outjumped Levi Colwill and Wesley Fofana to head home the winner. Both defenders have asked to see the replay.',
+    },
+    {
+      no: '14',
+      image: '/2026/stills/world-cup-final.jpg',
+      title: 'The Final',
+      credit: 'World Cup, vs. Lionel Messi',
+      description:
+        'Zoe went toe to toe with Lionel Messi in the World Cup final and came away with the ball. Afterwards he asked to swap shirts. She asked for a snack.',
     },
   ],
   signoff: 'Merry Christmas & a happy new year.',

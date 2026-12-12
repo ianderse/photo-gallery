@@ -159,6 +159,17 @@
   object-fit: cover;
 }
 
+/* In fullscreen, show the whole (square) film instead of cropping it to the screen. */
+.tm-film__video:fullscreen {
+  object-fit: contain;
+  background: #000;
+}
+
+.tm-film__video:-webkit-full-screen {
+  object-fit: contain;
+  background: #000;
+}
+
 .tm-film__play {
   position: absolute;
   inset: 0;
@@ -319,6 +330,16 @@
 
 .tm-track__sleeve {
   position: relative;
+  /* leave room in the column for the record that slides out (no overlap with the text) */
+  width: 80%;
+}
+
+.tm-track--flip .tm-track__sleeve {
+  justify-self: end;
+}
+
+.tm-track--wide .tm-track__sleeve {
+  width: 100%;
 }
 
 .tm-track__img {
@@ -460,6 +481,7 @@
 
   .tm-track--flip .tm-track__sleeve {
     order: 0;
+    justify-self: start;
   }
 
   .tm-track__sleeve {

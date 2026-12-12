@@ -125,8 +125,46 @@ function Snapshots({ photos }) {
   );
 }
 
+// A short looping clip in place of a still: muted, plays only while on screen,
+// with the still as its poster so there's never a blank frame.
+function Clip({ src, poster, alt }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          const attempt = video.play();
+          if (attempt) attempt.catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className="tm-track__img"
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={alt}
+    />
+  );
+}
+
 function Track({ track, flip, wide }) {
-  const discShift = flip ? '-34%' : '34%';
+  const discShift = flip ? '-26%' : '26%';
   return (
     <article className={`tm-track${flip ? ' tm-track--flip' : ''}${wide ? ' tm-track--wide' : ''}`}>
       <Motion.div
@@ -146,7 +184,11 @@ function Track({ track, flip, wide }) {
             transition={{ duration: 1.1, delay: 0.35, ease }}
           />
         )}
-        <img className="tm-track__img" src={track.image} alt={`${content.name} — ${track.title}`} loading="lazy" />
+        {track.video ? (
+          <Clip src={track.video} poster={track.image} alt={`${content.name} — ${track.title}`} />
+        ) : (
+          <img className="tm-track__img" src={track.image} alt={`${content.name} — ${track.title}`} loading="lazy" />
+        )}
       </Motion.div>
       <Motion.div
         className="tm-track__text"
@@ -212,7 +254,14 @@ export default function Page2026() {
       <main>
         <Snapshots photos={content.photos} />
         <Side label="The album" title="Liner notes" items={content.tracks} />
-        <Side label="Bonus tracks" title="Also this year" items={content.bonus} wide offset={content.tracks.length} />
+        <Side label="Side B" title="Odd jobs" items={content.sideB} wide offset={content.tracks.length} />
+        <Side
+          label="Bonus tracks"
+          title="Also this year"
+          items={content.bonus}
+          wide
+          offset={content.tracks.length + content.sideB.length}
+        />
       </main>
       <Footer />
     </div>
