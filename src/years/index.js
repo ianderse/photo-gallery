@@ -11,7 +11,7 @@ export const years = [
   {
     year: 2026,
     path: '/',
-    tagline: 'Another Baby Life',
+    tagline: 'Zoe’s Time Machine',
     load: () => import('./2026/Page.jsx'),
   },
   {

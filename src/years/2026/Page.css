@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&family=Young+Serif&display=swap');
+
+/* Holiday 2026 — "Zoe's Time Machine". Same palette and type as the printed card. */
+.tm {
+  --vinyl: #15110f;
+  --vinyl-2: #221c19;
+  --paper: #f0e5ce;
+  --paper-2: #e7d9bb;
+  --ink: #1d1715;
+  --cream: #f6ecd6;
+  --red: #c4342a;
+  --gold: #d69e3a;
+  --muted: #786859;
+
+  --display: 'Young Serif', Georgia, serif;
+  --body: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  overflow-x: clip;
+}
+
+.tm ::selection {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.tm a {
+  color: inherit;
+}
+
+.tm-eyebrow {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.tm-eyebrow--red {
+  color: var(--red);
+}
+
+/* ---------- Hero: the record sleeve ---------- */
+
+.tm-hero {
+  position: relative;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 38%, rgba(214, 158, 58, 0.09), transparent 70%),
+    repeating-radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 5px),
+    var(--vinyl);
+  padding: 0 var(--gutter) clamp(3rem, 8vw, 6rem);
+}
+
+.tm-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(246, 236, 214, 0.16);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246, 236, 214, 0.7);
+}
+
+.tm-nav__archive {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.tm-nav__archive a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.tm-nav__archive a:hover {
+  border-bottom-color: var(--gold);
+}
+
+.tm-hero__head {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.tm-hero__title {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.92;
+  margin-top: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.tm-hero__title span {
+  display: block;
+}
+
+.tm-hero__title span:first-child {
+  font-size: clamp(4rem, 13vw, 9.5rem);
+}
+
+.tm-hero__title span:last-child {
+  font-size: clamp(2.6rem, 9vw, 7rem);
+}
+
+.tm-sticker {
+  position: absolute;
+  right: 0;
+  top: clamp(2rem, 6vw, 4.5rem);
+  width: clamp(5.5rem, 13vw, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 6px var(--cream), 0 10px 30px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+  line-height: 1;
+}
+
+.tm-sticker small {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.32em;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.35em;
+}
+
+/* Film */
+
+.tm-film {
+  position: relative;
+  width: min(100%, 80vh, 880px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(246, 236, 214, 0.25),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.tm-film__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tm-film__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-bottom: clamp(1.5rem, 6%, 3rem);
+  border: 0;
+  cursor: pointer;
+  color: var(--cream);
+  background: linear-gradient(to top, rgba(10, 8, 7, 0.75), transparent 45%);
+}
+
+.tm-film__disc {
+  width: clamp(5rem, 16%, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #191513 0 2px, #2a2320 2px 4px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tm-film__label {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+}
+
+.tm-film__triangle {
+  width: 0;
+  height: 0;
+  margin-left: 12%;
+  border-left: 0.9rem solid var(--cream);
+  border-top: 0.55rem solid transparent;
+  border-bottom: 0.55rem solid transparent;
+}
+
+.tm-film__play:hover .tm-film__disc,
+.tm-film__play:focus-visible .tm-film__disc {
+  transform: rotate(200deg) scale(1.06);
+}
+
+.tm-film__play:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.tm-film__cta {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.tm-film__cta small {
+  display: block;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.42em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.4rem;
+}
+
+.tm-hero__intro {
+  max-width: 38rem;
+  margin: clamp(2rem, 5vw, 3rem) auto 0;
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(246, 236, 214, 0.85);
+}
+
+/* ---------- Snapshot strip (like 2025's image strip) ---------- */
+
+.tm-snaps {
+  background: var(--vinyl-2);
+  padding: 1.25rem 0;
+}
+
+.tm-snaps__strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0 var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.tm-snaps__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.tm-snap {
+  flex: 0 0 auto;
+  height: clamp(9rem, 22vw, 14rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.tm-snap--placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(246, 236, 214, 0.3);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(246, 236, 214, 0.45);
+}
+
+/* ---------- Liner notes: alternating sleeve + text ---------- */
+
+.tm-side {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter) 0;
+}
+
+.tm-side__head {
+  border-top: 3px solid var(--ink);
+  padding-top: 1rem;
+  margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tm-side__head h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.tm-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: center;
+  margin-bottom: clamp(4.5rem, 12vw, 9rem);
+}
+
+.tm-track--flip .tm-track__sleeve {
+  order: 2;
+}
+
+.tm-track__sleeve {
+  position: relative;
+}
+
+.tm-track__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 24px 50px -18px rgba(29, 23, 21, 0.55),
+    0 4px 10px rgba(29, 23, 21, 0.18);
+}
+
+.tm-track--wide .tm-track__img {
+  aspect-ratio: 1280 / 832;
+}
+
+/* the record sliding out of the sleeve */
+.tm-track__disc {
+  position: absolute;
+  z-index: 0;
+  inset: 3%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--paper) 0 1.6%, var(--red) 1.7% 15%, var(--cream) 15.2% 15.8%, var(--red) 16% 17%, transparent 17.2%),
+    conic-gradient(from 30deg, rgba(255, 255, 255, 0.08), transparent 12%, transparent 50%, rgba(255, 255, 255, 0.06) 62%, transparent 75%),
+    repeating-radial-gradient(circle, #171311 0 2px, #241e1b 2px 4px);
+  box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.6);
+}
+
+.tm-track__no {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  margin-bottom: 0.9rem;
+}
+
+.tm-track__no::before {
+  content: 'Track ';
+}
+
+.tm-track h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.02;
+}
+
+.tm-track__credit {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.8rem 0 1.4rem;
+}
+
+.tm-track__desc {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.7;
+  max-width: 32rem;
+}
+
+/* ---------- Footer ---------- */
+
+.tm-footer {
+  margin-top: clamp(2rem, 6vw, 4rem);
+  background: var(--vinyl);
+  color: var(--cream);
+  text-align: center;
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter) 2.5rem;
+}
+
+.tm-footer__big {
+  font-family: var(--display);
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  max-width: 14em;
+  margin: 0 auto;
+}
+
+.tm-footer__line {
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  margin-top: 1rem;
+  color: rgba(246, 236, 214, 0.85);
+}
+
+.tm-footer__archive {
+  list-style: none;
+  margin: 3.5rem auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.tm-footer__archive a {
+  display: inline-flex;
+  gap: 0.6rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(246, 236, 214, 0.3);
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tm-footer__archive a span:first-child {
+  color: var(--gold);
+}
+
+.tm-footer__archive a:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.tm-footer__fine {
+  margin-top: 3.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(246, 236, 214, 0.45);
+}
+
+/* ---------- Small screens: stack like 2025 ---------- */
+
+@media (max-width: 760px) {
+  .tm-track {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .tm-track--flip .tm-track__sleeve {
+    order: 0;
+  }
+
+  .tm-track__sleeve {
+    width: 86%;
+  }
+
+  .tm-track--wide .tm-track__sleeve {
+    width: 100%;
+  }
+
+  .tm-sticker {
+    top: auto;
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-film__disc {
+    transition: none;
+  }
+}

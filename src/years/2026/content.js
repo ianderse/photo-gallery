@@ -1,78 +1,119 @@
 /**
- * Holiday 2026 content.
+ * Holiday 2026 — "Zoe's Time Machine".
  *
- * TODO: these photos/videos are placeholders copied from 2025 — swap in the 2026 media
- * (put new files under /public/2026/...) before publishing.
- *
- * photos:       { src, alt }                       — the snapshot grid (click to enlarge)
- * achievements: { video?, image?, poster?, title, description }
- *               Use `video` for .mp4/.webm, or `image` for a still. `poster` is the video thumbnail.
+ * film:    the short film shown at the top (plays with sound when tapped).
+ * photos:  real snapshots for the strip under the film — { src, alt }.
+ *          Empty = numbered placeholders. Put files in /public/2026/photos/real/.
+ * tracks:  the alternating picture + description sections (same pattern as 2025).
+ *          `no` matches the track listing on the printed card.
+ * bonus:   extra stills (landscape) shown after the album tracks.
  */
 const content = {
   year: 2026,
   name: 'Zoe',
-  eyebrow: 'The Annual Report',
-  subtitle: 'Another Baby Life',
+  title: 'Zoe’s Time Machine',
+  catalog: 'Zoe Records · Cat. No. ZOE-002',
+  film: {
+    src: '/2026/video/zoes-time-machine.mp4',
+    poster: '/2026/video/poster.jpg',
+    runtime: '2:13',
+  },
   intro:
-    'Another year of record-breaking accomplishments, recorded here for the benefit of future historians.',
-  photos: [
-    { src: '/photos/real/1.JPEG', alt: 'Zoe, snapshot 1' },
-    { src: '/photos/real/2.JPEG', alt: 'Zoe, snapshot 2' },
-    { src: '/photos/real/3.JPEG', alt: 'Zoe, snapshot 3' },
-    { src: '/photos/real/4.JPEG', alt: 'Zoe, snapshot 4' },
-    { src: '/photos/real/5.JPEG', alt: 'Zoe, snapshot 5' },
-    { src: '/photos/real/6.JPEG', alt: 'Zoe, snapshot 6' },
+    'Recorded over one very busy year, the artist — aged eighteen months — tours the greatest album covers of all time in a time-travelling stroller, and still makes it home for Christmas morning.',
+  photos: [],
+  tracks: [
+    {
+      no: '02',
+      image: '/2026/photos/dark-side.jpg',
+      title: 'The Dark Side of the Moon',
+      credit: 'after Pink Floyd, 1973',
+      description:
+        "Zoe pressed the big red button. Nobody knows what it was connected to, but the resulting rainbow has been described by Pink Floyd's lawyers as 'remarkably similar.'",
+    },
+    {
+      no: '03',
+      image: '/2026/photos/abbey-road.jpg',
+      title: 'Abbey Road',
+      credit: 'after The Beatles, 1969',
+      description:
+        'Zoe led the most famous walk in music history. The Beatles followed her across the zebra crossing, and two of them walked into each other trying to keep up. Traffic was held for eleven minutes. Nobody honked.',
+    },
+    {
+      no: '04',
+      image: '/2026/photos/purple-rain.jpg',
+      title: 'Purple Rain',
+      credit: 'after Prince, 1984',
+      description:
+        "Zoe climbed onto Prince's motorcycle all by herself, which took most of the afternoon. She is not allowed to ride it, but she is allowed to sit on it, which she considers the same thing.",
+    },
+    {
+      no: '05',
+      image: '/2026/photos/london-calling.jpg',
+      title: 'London Calling',
+      credit: 'after The Clash, 1979',
+      description:
+        "In what critics have called 'the most punk thing a baby has ever done,' Zoe smashed a bass guitar on stage. She then asked for another one.",
+    },
+    {
+      no: '06',
+      image: '/2026/photos/ramones.jpg',
+      title: 'Ramones',
+      credit: 'after the Ramones, 1976',
+      description:
+        "Zoe joined the band under the stage name Zoe Ramone. She doesn't know any of the chords, which the others say makes her a natural fit.",
+    },
+    {
+      no: '07',
+      image: '/2026/photos/aladdin-sane.jpg',
+      title: 'Aladdin Sane',
+      credit: 'after David Bowie, 1973',
+      description:
+        'Zoe sat perfectly still for the lightning bolt — a personal best by roughly forty minutes. The make-up artist called it the easiest job of their career.',
+    },
+    {
+      no: '08',
+      image: '/2026/photos/queen-ii.jpg',
+      title: 'Queen II',
+      credit: 'after Queen, 1974',
+      description:
+        "Zoe took Freddie's place in rock's most dramatic group portrait. The rest of the band held the pose for the photo; Zoe held it until snack time.",
+    },
+    {
+      no: '09',
+      image: '/2026/photos/thriller.jpg',
+      title: 'Thriller',
+      credit: 'after Michael Jackson, 1982',
+      description: 'Zoe recreated the Thriller cover with a real tiger cub. The cub was nervous. Zoe was not.',
+    },
   ],
-  achievements: [
+  bonus: [
     {
-      video: '/videos/nobelpeaceprize.mp4',
-      poster: '/photos/nobelpeaceprize.jpg',
-      title: 'Nobel Peace Prize',
+      no: '11',
+      image: '/2026/photos/blue-wave.jpg',
+      title: 'The Big Wave',
+      credit: 'live from the winter swell',
       description:
-        "Zoe is presented with the 'Nobel Peace Prize', as the crowd looks on and applauds. Zoe was instrumental in the efforts to end nine wars in 2025, much to the chagrin of others who only ended eight wars.",
+        "Zoe paddled into the biggest wave of the season and rode it all the way in. Asked about her technique, she said 'wave.'",
     },
     {
-      video: '/videos/mountain.mp4',
-      poster: '/photos/mountain.jpg',
-      title: 'Summiting Mount Everest',
+      no: '12',
+      image: '/2026/photos/arsenal-signing.jpg',
+      title: 'Signing Day',
+      credit: 'Arsenal FC, number 9',
       description:
-        'Zoe summits Mount Everest. Zoe was the first baby to summit the mountain without an oxygen tank.',
+        'Arsenal confirmed the signing of Zoe on a long-term youth contract. She will wear the number 9 shirt, and has already eaten part of the scarf.',
     },
     {
-      video: '/videos/rockstar.mp4',
-      poster: '/photos/rockstar.jpg',
-      title: 'Headlining Coachella',
+      no: '13',
+      image: '/2026/photos/arsenal-header.jpg',
+      title: 'The Header',
+      credit: 'Arsenal 1, Chelsea 0',
       description:
-        "Lady Gaga remarked, 'It is not just her skill—Zoe is obviously the best guitar player of her generation, but her incredible stage presence commands the attention of thousands without her saying a word.'",
-    },
-    {
-      video: '/videos/cutestbaby.mp4',
-      poster: '/photos/cutestbaby.jpg',
-      title: 'Cutest Baby of the Year',
-      description: 'Zoe won the cutest baby of the year award with a unanimous decision.',
-    },
-    {
-      video: '/videos/formulaone.mp4',
-      poster: '/photos/formulaone.jpg',
-      title: "Formula 0.5 — the final championship lap",
-      description:
-        "Max Verstappen had this to say about Zoe, 'Wow, her sheer grit and determination saw her easily win the F0.5 championship. I just count myself lucky that I will be retired by the time her feet can reach the pedals of a full size car, I would never win again racing against her.'",
-    },
-    {
-      video: '/videos/moremilk.mp4',
-      poster: '/photos/moremilk.jpg',
-      title: 'More Milk Now Protests',
-      description: "Zoe led the 'More Milk Now' movement, and she did in fact get more milk in the end.",
-    },
-    {
-      video: '/videos/ceo.mp4',
-      poster: '/photos/ceo.jpg',
-      title: 'Fortune 500 CEO of the Year',
-      description:
-        "Zoe was named 'CEO of the Year' for delivering consistent shareholder value while also having the highest employee satisfaction score in the country.",
+        'On her debut against Chelsea, Zoe outjumped Levi Colwill and Wesley Fofana to head home the winner. Both defenders have asked to see the replay.',
     },
   ],
-  signoff: 'Happy holidays, from our family to yours.',
+  signoff: 'Merry Christmas & a happy new year.',
+  signoffLine: 'With love, from our family to yours.',
 };
 
 export default content;
