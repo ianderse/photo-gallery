@@ -81,6 +81,17 @@
       var(--paper-2);
   }
 
+  /* a 'fit' photo on the card's paper colour, no slot texture */
+  .slot.slot--cream {
+    background: var(--paper);
+  }
+
+  /* soft blurred backdrop behind a zoomed-out photo */
+  .slot img.slot__fill {
+    filter: blur(18px) saturate(0.9) brightness(0.85);
+    transform: scale(1.15);
+  }
+
   .slot img {
     position: absolute;
     inset: 0;
@@ -255,17 +266,22 @@
   //   01 wide hero (top left, ~3.4 × 1.6 in) — the family / group shot
   //   03, 05 tall (right column, ~1.7 × 2.4 in) — portrait shots
   //   02, 04, 06, 07, 08 regular (~1.7 × 1.6 in) — close-ups
-  // Each entry: 'path' or ['path', 'object-position'] to steer the crop
-  // (e.g. 'center 30%' keeps faces near the top in frame).
+  // Each entry: 'path' or ['path', 'position', zoom].
+  //   position — object-position, steers the crop (e.g. 'center 30%').
+  //   zoom     — 1 = just fills the slot; >1 zooms in (anchored at `position`);
+  //              'fit' shows the whole photo, with a soft blurred copy filling the gaps.
+  // Final picks, numbered 1–8 clockwise from the top left (Desktop/Zoe Pics/final).
+  // Slots are in grid order p1..p8: p1 wide, p2, p3 tall (top row);
+  // p4 left middle; p5 tall right; p6 p7 p8 bottom row.
   const photos = [
-    ['photos/IMG_2711.jpg', 'center 80%'],   // 01 wide — family selfie in the park
-    ['photos/IMG_2680.jpg', 'center 28%'],   // 02 — fluffy hood
-    ['photos/christmas-village.jpg', 'center 40%'], // 03 tall — Christmas village
-    ['photos/IMG_2733.jpg', 'center 45%'],   // 04 — dog hug
-    ['photos/IMG_2583.jpg', 'center 45%'],   // 05 tall — family, full length
-    ['photos/IMG_3459.jpg', 'center 48%'],   // 06 — silly selfie
-    ['photos/IMG_3534.jpg', 'center 35%'],   // 07 — grandpa kiss
-    ['photos/IMG_2478.jpg', 'center 25%'],   // 08 — nap with Dad
+    ['photos/final-1-extended.jpg', 'center'],   // p1 wide  · #1 family selfie, sides outpainted to fit
+    ['photos/final-2.jpg', 'center 28%'],   // p2       · #2 fluffy hood
+    ['photos/final-3.jpg', '55% 45%', 1.12],   // p3 tall  · #3 family, Halloween
+    ['photos/final-8.jpg', 'center 55%'],   // p4       · #8 tree tunnel
+    ['photos/final-4.jpg', '45% 66%', 1.6],   // p5 tall  · #4 walk in the leaves
+    ['photos/final-7.jpg', 'center 48%'],   // p6       · #7 silly selfie
+    ['photos/final-6.jpg', 'center 35%'],   // p7       · #6 grandpa kiss
+    ['photos/final-5.jpg', 'center 10%'],   // p8       · #5 hug with Grandma
   ];
   const shapes = ['Wide · group shot', 'Close-up', 'Tall', 'Close-up', 'Tall', 'Close-up', 'Close-up', 'Close-up'];
 
@@ -279,15 +295,25 @@
   const srcs = params.has('preview') ? preview : photos;
   if (params.has('export')) document.body.classList.add('export');
 
+  // What fills the gaps beside a 'fit' photo: 'blur' (soft copy of the photo)
+  // or 'cream' (the card's paper colour). ?fill=cream / ?fill=blur overrides.
+  const fitFill = params.get('fill') || 'blur';
+
   const card = document.getElementById('card');
   srcs.forEach((src, i) => {
     const slot = document.createElement('div');
     slot.className = 'slot';
     slot.style.gridArea = `p${i + 1}`;
     const no = String(i + 1).padStart(2, '0');
-    const [path, pos] = Array.isArray(src) ? src : [src, ''];
+    const [path, pos = 'center', zoom = 1] = Array.isArray(src) ? src : [src];
+    const fit = zoom === 'fit';
+    const fill = fit && fitFill === 'blur' ? `<img class="slot__fill" src="${path}" alt="" aria-hidden="true">` : '';
+    if (fit && fitFill === 'cream') slot.classList.add('slot--cream');
+    const style = fit
+      ? `object-fit:contain${fitFill === 'blur' ? ';box-shadow:0 0 24px rgba(0,0,0,0.25)' : ''}`
+      : `object-position:${pos};transform:scale(${zoom});transform-origin:${pos}`;
     slot.innerHTML = path
-      ? `<img src="${path}" alt="Photo ${no}" style="object-position:${pos || 'center'}">`
+      ? `${fill}<img src="${path}" alt="Photo ${no}" style="${style}">`
       : `<div class="slot__ph"><div class="slot__no">${no}</div><div class="slot__lbl">${shapes[i]}</div></div>`;
     card.appendChild(slot);
   });
