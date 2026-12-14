@@ -6,6 +6,11 @@ import './Page.css';
 
 const ease = [0.2, 0.8, 0.2, 1];
 
+// What the full-size viewer steps through: the photos among themselves, and every
+// album, Side B and bonus track as one run in page order.
+const photoItems = content.photos.map((p) => ({ no: p.src, image: p.src, title: p.alt, alt: p.alt, photo: true }));
+const albumItems = [...content.tracks, ...content.sideB, ...content.bonus];
+
 const rise = {
   hidden: { opacity: 0, y: 24 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay: 0.1 + i * 0.12, ease } }),
@@ -54,6 +59,17 @@ function Film({ film, title }) {
   );
 }
 
+// In-page link that glides to a section (instant if the visitor prefers reduced
+// motion). The href still works on its own if JS is slow to load.
+const jumpTo = (id) => (e) => {
+  const target = document.getElementById(id);
+  if (!target) return;
+  e.preventDefault();
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  history.replaceState(null, '', `#${id}`);
+};
+
 function Hero() {
   return (
     <header className="tm-hero">
@@ -99,6 +115,14 @@ function Hero() {
         <Film film={content.film} title={content.title} />
       </Motion.div>
 
+      {content.faq?.length > 0 && (
+        <Motion.p className="tm-hero__faq" variants={rise} initial="hidden" animate="show" custom={3.5}>
+          <a href="#ai-faq" onClick={jumpTo('ai-faq')}>
+            How was this made? Read the AI FAQ <span aria-hidden="true">↓</span>
+          </a>
+        </Motion.p>
+      )}
+
       <Motion.p className="tm-hero__intro" variants={rise} initial="hidden" animate="show" custom={4}>
         {content.intro}
       </Motion.p>
@@ -106,14 +130,23 @@ function Hero() {
   );
 }
 
-function Snapshots({ photos }) {
+// The real photos. Each one opens in the full-size viewer, picture only.
+function Snapshots({ photos, onOpen }) {
   const items = photos.length > 0 ? photos : Array.from({ length: 6 }, () => null);
   return (
     <section className="tm-snaps" aria-label="Snapshots">
       <div className="tm-snaps__strip">
         {items.map((photo, i) =>
           photo ? (
-            <img key={photo.src} className="tm-snap" src={photo.src} alt={photo.alt} loading="lazy" />
+            <button
+              key={photo.src}
+              type="button"
+              className="tm-snap__open"
+              onClick={() => onOpen(photoItems, i)}
+              aria-label={`View photo full size: ${photo.alt}`}
+            >
+              <img className="tm-snap" src={photo.src} alt={photo.alt} loading="lazy" />
+            </button>
           ) : (
             <div key={i} className="tm-snap tm-snap--placeholder">
               Photo {String(i + 1).padStart(2, '0')}
@@ -168,7 +201,7 @@ function Clip({ src, poster, alt }) {
 // Keyed by track, so it always opens on Zoe's version.
 function LightboxFigure({ track }) {
   const [showOriginal, setShowOriginal] = useState(false);
-  const alt = `${content.name} — ${track.title}`;
+  const alt = track.alt ?? `${content.name} — ${track.title}`;
   const canSwap = Boolean(track.original);
 
   const media = track.video ? (
@@ -208,11 +241,13 @@ function LightboxFigure({ track }) {
       ) : (
         media
       )}
-      <figcaption className="tm-lightbox__caption">
-        <span className="tm-track__no">{track.no}</span>
-        <strong>{track.title}</strong>
-        <span className="tm-lightbox__credit">{track.credit}</span>
-      </figcaption>
+      {!track.photo && (
+        <figcaption className="tm-lightbox__caption">
+          <span className="tm-track__no">{track.no}</span>
+          <strong>{track.title}</strong>
+          <span className="tm-lightbox__credit">{track.credit}</span>
+        </figcaption>
+      )}
       {canSwap && (
         <div className="tm-lightbox__toggle" role="group" aria-label="Which cover">
           <button type="button" aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)}>
@@ -229,23 +264,57 @@ function LightboxFigure({ track }) {
 
 // Full-size view of a track's picture or clip. Esc, the close button or a click on
 // the backdrop closes it; page scroll is locked while it's open.
-function Lightbox({ track, onClose }) {
+function Chevron({ dir }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+    </svg>
+  );
+}
+
+// Full-size view. Arrow keys, the side arrows or a swipe step to the previous or
+// next picture (wrapping round); Esc, the close button or a backdrop click close it.
+function Lightbox({ track, position, onClose, onStep }) {
   const closeRef = useRef(null);
+  const touchX = useRef(null);
+  const isOpen = Boolean(track);
+  const canStep = position && position.total > 1;
 
   useEffect(() => {
-    if (!track) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
+    if (!isOpen) return undefined;
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
     closeRef.current?.focus();
     return () => {
       document.body.style.overflow = overflow;
-      window.removeEventListener('keydown', onKey);
     };
-  }, [track, onClose]);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowLeft') onStep(-1);
+      else if (e.key === 'ArrowRight') onStep(1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose, onStep]);
+
+  const onTouchStart = (e) => {
+    touchX.current = e.touches.length === 1 ? e.touches[0].clientX : null;
+  };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null || !canStep) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1);
+  };
+
+  const step = (d) => (e) => {
+    e.stopPropagation();
+    onStep(d);
+  };
 
   return (
     <AnimatePresence>
@@ -256,6 +325,8 @@ function Lightbox({ track, onClose }) {
           aria-modal="true"
           aria-label={track.title}
           onClick={onClose}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -264,6 +335,19 @@ function Lightbox({ track, onClose }) {
           <button ref={closeRef} type="button" className="tm-lightbox__close" onClick={onClose} aria-label="Close">
             &times;
           </button>
+          {canStep && (
+            <>
+              <span className="tm-lightbox__count" aria-live="polite">
+                {position.index + 1} / {position.total}
+              </span>
+              <button type="button" className="tm-lightbox__nav tm-lightbox__nav--prev" onClick={step(-1)} aria-label="Previous">
+                <Chevron dir="prev" />
+              </button>
+              <button type="button" className="tm-lightbox__nav tm-lightbox__nav--next" onClick={step(1)} aria-label="Next">
+                <Chevron dir="next" />
+              </button>
+            </>
+          )}
           <LightboxFigure key={track.no} track={track} />
         </Motion.div>
       )}
@@ -335,6 +419,39 @@ function Side({ label, title, items, wide, offset = 0, onOpen }) {
   );
 }
 
+// The AI FAQ: one question per row, each opens on tap.
+function Faq({ items }) {
+  return (
+    <section className="tm-side tm-faq" id="ai-faq" aria-labelledby="ai-faq-title">
+      <div className="tm-side__head">
+        <span className="tm-eyebrow tm-eyebrow--red">The fine print</span>
+        <h2 id="ai-faq-title">AI FAQ</h2>
+      </div>
+      <div className="tm-faq__list">
+        {items.map((item) => (
+          <details key={item.q} className="tm-faq__item">
+            <summary>
+              <span>{item.q}</span>
+              <span className="tm-faq__icon" aria-hidden="true" />
+            </summary>
+            <p>
+              {[].concat(item.a).map((part, i) =>
+                typeof part === 'string' ? (
+                  part
+                ) : (
+                  <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">
+                    {part.text}
+                  </a>
+                ),
+              )}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="tm-footer">
@@ -359,8 +476,15 @@ function Footer() {
 }
 
 export default function Page2026() {
+  // { list, index } of what the viewer shows, or null when it's closed.
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
+  const stepBy = useCallback(
+    (d) => setOpen((o) => o && { ...o, index: (o.index + d + o.list.length) % o.list.length }),
+    [],
+  );
+  const openPhoto = useCallback((list, index) => setOpen({ list, index }), []);
+  const openTrack = useCallback((track) => setOpen({ list: albumItems, index: albumItems.indexOf(track) }), []);
 
   useEffect(() => {
     document.title = `${content.title} — Holiday ${content.year}`;
@@ -370,20 +494,26 @@ export default function Page2026() {
     <div className="tm">
       <Hero />
       <main>
-        <Snapshots photos={content.photos} />
-        <Side label="The album" title="Liner notes" items={content.tracks} onOpen={setOpen} />
-        <Side label="Side B" title="Odd jobs" items={content.sideB} wide offset={content.tracks.length} onOpen={setOpen} />
+        <Snapshots photos={content.photos} onOpen={openPhoto} />
+        <Side label="The album" title="Liner notes" items={content.tracks} onOpen={openTrack} />
+        <Side label="Side B" title="Odd jobs" items={content.sideB} wide offset={content.tracks.length} onOpen={openTrack} />
         <Side
           label="Bonus tracks"
           title="Also this year"
           items={content.bonus}
           wide
           offset={content.tracks.length + content.sideB.length}
-          onOpen={setOpen}
+          onOpen={openTrack}
         />
+        {content.faq?.length > 0 && <Faq items={content.faq} />}
       </main>
       <Footer />
-      <Lightbox track={open} onClose={close} />
+      <Lightbox
+        track={open ? open.list[open.index] : null}
+        position={open ? { index: open.index, total: open.list.length } : null}
+        onClose={close}
+        onStep={stepBy}
+      />
     </div>
   );
 }

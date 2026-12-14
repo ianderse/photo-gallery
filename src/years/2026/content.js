@@ -11,6 +11,8 @@
  *          Any track may add `video: '/2026/clips/name.mp4'` — a short muted loop
  *          that plays in place of the still (the still becomes its poster).
  * bonus:   extra stills (landscape) shown last.
+ * faq:     the AI FAQ at the bottom of the page (linked from under the film) — { q, a }.
+ *          `a` is a string, or a list of strings and links: ['Text ', { text, href }, '.'].
  */
 const content = {
   year: 2026,
@@ -24,7 +26,26 @@ const content = {
   },
   intro:
     'Recorded over one very busy year, the artist — aged eighteen months — tours the greatest album covers of all time in a time-travelling stroller, and still makes it home for Christmas morning.',
-  photos: [],
+  photos: [
+    { src: '/2026/photos/real/snap-01.jpg', alt: 'Zoe on the front porch' },
+    { src: '/2026/photos/real/snap-02.jpg', alt: 'Zoe in the playhouse' },
+    { src: '/2026/photos/real/snap-03.jpg', alt: 'Zoe asleep on the couch, under her pink blanket' },
+    { src: '/2026/photos/real/snap-04.jpg', alt: 'Zoe on the playground bridge' },
+    { src: '/2026/photos/real/snap-05.jpg', alt: 'Zoe and the dog, sharing a dog bed' },
+    { src: '/2026/photos/real/snap-06.jpg', alt: 'Zoe and the dog, cheek to cheek' },
+    { src: '/2026/photos/real/snap-07.jpg', alt: 'Zoe with her stuffed animals' },
+    { src: '/2026/photos/real/snap-08.jpg', alt: 'Zoe in her little chair' },
+    { src: '/2026/photos/real/snap-09.jpg', alt: 'Zoe at the restaurant, toast in hand' },
+    { src: '/2026/photos/real/snap-10.jpg', alt: 'Zoe going down the slide' },
+    { src: '/2026/photos/real/snap-11.jpg', alt: 'Zoe on the nest swing' },
+    { src: '/2026/photos/real/snap-12.jpg', alt: 'Zoe on the swing, sunhat on' },
+    { src: '/2026/photos/real/snap-13.jpg', alt: 'Zoe in the hollow log' },
+    { src: '/2026/photos/real/snap-14.jpg', alt: 'Zoe pulling a face' },
+    { src: '/2026/photos/real/snap-15.jpg', alt: 'Zoe sticking her tongue out' },
+    { src: '/2026/photos/real/snap-16.jpg', alt: 'Zoe with her bucket in the backyard' },
+    { src: '/2026/photos/real/snap-17.jpg', alt: 'Zoe up on Dad’s shoulders' },
+    { src: '/2026/photos/real/snap-18.jpg', alt: 'Zoe in Whoville, antlers and all' },
+  ],
   tracks: [
     {
       no: '02',
@@ -207,7 +228,37 @@ const content = {
         'Zoe went toe to toe with Lionel Messi in the World Cup final and came away with the ball. Afterwards he asked to swap shirts. She asked for a snack.',
     },
   ],
-  signoff: 'Merry Christmas & a happy new year.',
+  faq: [
+    {
+      q: 'Wait — is this real?',
+      a: 'The family is real, the year is real, and Zoe really is that charming. The time travel is not. The album covers, the odd jobs and the big wave were all made with AI image and video tools.',
+    },
+    {
+      q: 'So is that actually Zoe?',
+      a: 'Yes and no. Every picture started from real photos of Zoe, which the AI used as a reference to put her into each scene. The face is hers; the motorcycle, the space station and the tiger cub are not.',
+    },
+    {
+      q: 'Did she really meet the Beatles / Magnus Carlsen / Lionel Messi?',
+      a: 'Sadly, no. Nobody on this page has met Zoe, endorsed her, or signed her to a youth contract. We hope they would be honoured.',
+    },
+    {
+      q: 'Who made it?',
+      a: 'We did, at the kitchen table, mostly after bedtime. A computer drew the pictures; we picked the ideas, wrote the jokes, threw out a lot of six-fingered hands, and edited the film.',
+    },
+    {
+      q: 'What about the real album covers?',
+      a: 'The originals belong to the artists and photographers who made them — open any cover full size and tap “The original” to see it. This is a family holiday card, not a record release, and nothing here is for sale.',
+    },
+    {
+      q: 'Was a tiger cub harmed in the making of this card?',
+      a: 'No tigers, aeroplanes, bass guitars or cookie jars were harmed. One wooden spoon has not been seen since.',
+    },
+    {
+      q: 'I’m still having Big Feelings. What do I do?',
+      a: ['Not sure, but maybe ', { text: 'start here', href: 'https://youtu.be/VvoO9-L1KA4?t=606' }, '.'],
+    },
+  ],
+  signoff: 'Merry Christmas & a happy new year',
   signoffLine: 'With love, from our family to yours.',
 };
 

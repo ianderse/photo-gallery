@@ -27,3 +27,6 @@ dist-ssr
 
 # Personal photos for the printed card
 card/photos/
+
+# Mailing lists (personal data)
+shutterfly_addresses*.csv

@@ -37,7 +37,7 @@
   font-family: var(--mono);
   font-weight: 600;
   font-size: 0.78rem;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -67,14 +67,14 @@
   border-bottom: 1px solid rgba(246, 236, 214, 0.16);
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(246, 236, 214, 0.7);
 }
 
 .tm-nav__archive {
   display: flex;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .tm-nav__archive a {
@@ -136,7 +136,7 @@
   font-family: var(--mono);
   font-weight: 600;
   font-size: 0.32em;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   margin-bottom: 0.35em;
 }
 
@@ -235,10 +235,10 @@
   text-align: center;
   font-family: var(--mono);
   font-size: 0.42em;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 
 .tm-hero__intro {
@@ -249,6 +249,34 @@
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.6;
   color: rgba(246, 236, 214, 0.85);
+}
+
+/* Link under the film to the AI FAQ at the bottom of the page */
+.tm-hero__faq {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.tm-hero__faq a {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: rgba(246, 236, 214, 0.75);
+  text-decoration: underline;
+  text-decoration-color: rgba(246, 236, 214, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.tm-hero__faq a:hover,
+.tm-hero__faq a:focus-visible {
+  color: var(--cream);
+  text-decoration-color: var(--gold);
+}
+
+.tm-hero__faq a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
 /* ---------- Snapshot strip (like 2025's image strip) ---------- */
@@ -279,13 +307,32 @@
   scroll-snap-align: start;
 }
 
+.tm-snap__open {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+  transition: opacity 0.2s;
+}
+
+.tm-snap__open:hover {
+  opacity: 0.85;
+}
+
+.tm-snap__open:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
 .tm-snap--placeholder {
   display: grid;
   place-items: center;
   border: 1px dashed rgba(246, 236, 214, 0.3);
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(246, 236, 214, 0.45);
 }
@@ -398,9 +445,9 @@
   font-family: var(--mono);
   font-weight: 600;
   font-size: 0.85rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   color: var(--red);
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .tm-track__no::before {
@@ -417,16 +464,98 @@
 .tm-track__credit {
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0.8rem 0 1.4rem;
+  margin: 0.75rem 0 1.5rem;
 }
 
 .tm-track__desc {
   font-size: clamp(1.05rem, 1.6vw, 1.2rem);
   line-height: 1.7;
   max-width: 32rem;
+}
+
+/* ---------- AI FAQ ---------- */
+
+.tm-faq {
+  scroll-margin-top: 1.5rem;
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.tm-faq__list {
+  max-width: 48rem;
+  border-top: 1px solid rgba(29, 23, 21, 0.2);
+}
+
+.tm-faq__item {
+  border-bottom: 1px solid rgba(29, 23, 21, 0.2);
+}
+
+.tm-faq__item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.3;
+}
+
+.tm-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.tm-faq__item summary:hover,
+.tm-faq__item summary:focus-visible {
+  color: var(--red);
+}
+
+/* plus that turns into a minus */
+.tm-faq__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.tm-faq__icon::before,
+.tm-faq__icon::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transition: transform 0.25s;
+}
+
+.tm-faq__icon::after {
+  transform: rotate(90deg);
+}
+
+.tm-faq__item[open] .tm-faq__icon::after {
+  transform: rotate(0deg);
+}
+
+.tm-faq__item p {
+  padding: 0 2.5rem 1.5rem 0;
+  font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+  line-height: 1.7;
+  max-width: 40rem;
+}
+
+.tm-faq__item p a {
+  color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.tm-faq__item p a:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- Footer ---------- */
@@ -464,14 +593,14 @@
 
 .tm-footer__archive a {
   display: inline-flex;
-  gap: 0.6rem;
-  padding: 0.7rem 1.2rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid rgba(246, 236, 214, 0.3);
   border-radius: 999px;
   text-decoration: none;
   font-family: var(--mono);
   font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background 0.2s, color 0.2s;
 }
@@ -566,7 +695,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 0.4rem 1rem;
+  gap: 0.5rem 1rem;
   color: var(--cream);
   text-align: center;
 }
@@ -584,7 +713,7 @@
 .tm-lightbox__credit {
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(246, 236, 214, 0.6);
 }
@@ -609,6 +738,51 @@
   background: var(--red);
   border-color: var(--red);
   outline: none;
+}
+
+/* Previous / next arrows and the "3 / 18" counter */
+.tm-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  border: 1px solid rgba(246, 236, 214, 0.3);
+  border-radius: 50%;
+  background: rgba(21, 17, 15, 0.6);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tm-lightbox__nav--prev {
+  left: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.tm-lightbox__nav--next {
+  right: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.tm-lightbox__nav:hover,
+.tm-lightbox__nav:focus-visible {
+  background: var(--red);
+  border-color: var(--red);
+  outline: none;
+}
+
+.tm-lightbox__count {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  line-height: 2.75rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(246, 236, 214, 0.6);
+  cursor: default;
 }
 
 /* Zoe's version <-> the original cover */
@@ -657,16 +831,15 @@
 }
 
 .tm-lightbox__toggle button {
-  padding: 0.45rem 1rem;
+  padding: 0.5rem 1rem;
   border: 0;
   border-radius: 999px;
   background: none;
   color: rgba(246, 236, 214, 0.7);
   font-family: var(--mono);
-  font-weight: 600;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -679,4 +852,11 @@
 .tm-lightbox__toggle button:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+/* On wider screens keep the picture clear of the side arrows */
+@media (min-width: 761px) {
+  .tm-lightbox {
+    padding-inline: 5rem;
+  }
 }
