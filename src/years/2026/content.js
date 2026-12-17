@@ -235,6 +235,10 @@ const content = {
       a: 'No. No of course it\'s not real',
     },
     {
+      q: 'How was this done?',
+      a: 'I trained a local AI image model on a bunch of photos of Zoe, so it learned what she looks like. Then I described each scene in plain words, something like “a toddler in a white suit lying next to a tiger cub,” and it drew her into it. Most attempts came out weird (lots of extra fingers), so I made a bunch of each one and kept the best. A local video model turned the keepers into short clips, and I edited those together into the film.',
+    },
+    {
       q: 'Did she really meet the Beatles / Magnus Carlsen / Lionel Messi?',
       a: 'Sadly, no. Nobody on this page has met Zoe, endorsed her, or signed her to a youth contract. We know they would be honored.',
     },
