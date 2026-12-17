@@ -25,7 +25,7 @@ const content = {
     runtime: '2:13',
   },
   intro:
-    'Recorded over one very busy year, the artist — aged eighteen months — tours the greatest album covers of all time in a time-travelling stroller, and still makes it home for Christmas morning.',
+    'Recorded over one busy year. The artist, aged eighteen months, tours the greatest album covers ever made in a time-travelling stroller and still gets home in time for Christmas morning.',
   photos: [
     { src: '/2026/photos/real/snap-01.jpg', alt: 'Zoe on the front porch' },
     { src: '/2026/photos/real/snap-02.jpg', alt: 'Zoe in the playhouse' },
@@ -54,7 +54,7 @@ const content = {
       title: 'The Dark Side of the Moon',
       credit: 'after Pink Floyd, 1973',
       description:
-        "Zoe pressed the big red button. Nobody knows what it was connected to, but the resulting rainbow has been described by Pink Floyd's lawyers as 'remarkably similar.'",
+        "Zoe pressed the big red button. Nobody knows what it was connected to, but Pink Floyd's lawyers have asserted the rainbow is 'remarkably similar.'",
     },
     {
       no: '03',
@@ -63,7 +63,7 @@ const content = {
       title: 'Abbey Road',
       credit: 'after The Beatles, 1969',
       description:
-        'Zoe led the most famous walk in music history. The Beatles followed her across the zebra crossing, and two of them walked into each other trying to keep up. Traffic was held for eleven minutes. Nobody honked.',
+        'Zoe stood in for Ringo, black suit and all. Ringo only found out when the album was released.',
     },
     {
       no: '04',
@@ -81,7 +81,7 @@ const content = {
       title: 'London Calling',
       credit: 'after The Clash, 1979',
       description:
-        "In what critics have called 'the most punk thing a baby has ever done,' Zoe smashed a bass guitar on stage. She then asked for another one.",
+        'Zoe smashed a bass guitar on stage, which is about as punk as a baby gets. Then she asked for another one.',
     },
     {
       no: '06',
@@ -99,7 +99,7 @@ const content = {
       title: 'Aladdin Sane',
       credit: 'after David Bowie, 1973',
       description:
-        'Zoe sat perfectly still for the lightning bolt — a personal best by roughly forty minutes. The make-up artist called it the easiest job of their career.',
+        'Zoe sat perfectly still for forty minutes while the lightning bolt was painted on, a personal best by roughly forty minutes.',
     },
     {
       no: '08',
@@ -108,7 +108,7 @@ const content = {
       title: 'Queen II',
       credit: 'after Queen, 1974',
       description:
-        "Zoe took Freddie's place in rock's most dramatic group portrait. The rest of the band held the pose for the photo; Zoe held it until snack time.",
+        "Zoe took Freddie's spot at the front, crossed her arms over her chest and gave the camera the stare. The other three had spent years perfecting that look. She got it on the first try, mostly because she inherited her Dad's genetic moodiness.",
     },
     {
       no: '09',
@@ -116,7 +116,8 @@ const content = {
       original: '/2026/originals/thriller.jpg',
       title: 'Thriller',
       credit: 'after Michael Jackson, 1982',
-      description: 'Zoe recreated the Thriller cover with a real tiger cub. The cub was nervous. Zoe was not.',
+      description:
+        'The tiger cub was asleep within ten minutes. Zoe, who has never once agreed to a nap, stayed awake for the whole shoot fueled purely by stubborness.',
     },
   ],
   sideB: [
@@ -127,7 +128,7 @@ const content = {
       title: 'Air Traffic Control',
       credit: 'the tower, evening shift',
       description:
-        'Zoe worked an evening shift in the control tower and cleared an entire squadron of paper aeroplanes for landing. All of them touched down safely, most of them on the runway.',
+        'In November the FAA stopped every departure in the country for four hours and blamed some very old routers. Zoe took the next evening shift with a headset, a sippy cup and no routers at all, and cleared a whole squadron of paper airplanes for landing. All of them touched down safely, most of them on the runway.',
     },
     {
       no: 'B2',
@@ -145,7 +146,7 @@ const content = {
       title: 'The Warm-Up',
       credit: 'vs. Teddy, exhibition match',
       description:
-        'To prepare for the big one, Zoe played her toughest regular opponent. Teddy has never won a game, but he has never resigned one either.',
+        'To prepare for the big game against Magnus Carlson, Zoe played her toughest regular opponent, Teddy. Teddy has never won a game, but he has never resigned one either.',
     },
     {
       no: 'B4',
@@ -154,7 +155,7 @@ const content = {
       title: 'The Championship',
       credit: 'vs. Magnus Carlsen',
       description:
-        'Then came the world number one. Zoe opened with a move nobody had seen before: she ate a pawn. Magnus has been thinking about it ever since.',
+        'Then came the world number one. Zoe opened with a move nobody had seen before: she ate a pawn, throwing Magnus off his game and winning in dramatic fashion. Magnus has been thinking about it ever since.',
     },
     {
       no: 'B5',
@@ -181,7 +182,7 @@ const content = {
       title: 'The Cellar',
       credit: 'vintage: this morning',
       description:
-        'Appointed head sommelier, Zoe tasted her way through the entire cellar before selecting the house pour: whole milk. Notes of milk, with a long milk finish.',
+        'Appointed head milk sommelier, Zoe tasted her way through the entire cellar before selecting the house pour: whole milk. Notes of milk, with a long milk finish.',
     },
     {
       no: 'B8',
@@ -190,7 +191,7 @@ const content = {
       title: 'The Cookie Job',
       credit: 'midnight, the kitchen',
       description:
-        'Zoe slipped through the laser grid in bare feet to reach the cookie jar. The getaway was clean. The crumbs were not.',
+        'Zoe slipped quietly through the laser grid to reach the cookie jar. The getaway was clean, apart from the trail of crumbs leading straight to her crib.',
     },
   ],
   bonus: [
@@ -201,7 +202,7 @@ const content = {
       title: 'The Big Wave',
       credit: 'live from the winter swell',
       description:
-        "Zoe paddled into the biggest wave of the season and rode it all the way in. Asked about her technique, she said 'wave.'",
+        "In early November, on a Tuesday, Zoe went surfing on a big blue wave. It came in much bigger than anyone had predicted and kept going! Zoe stood up on her first try and rode it all the way in. Asked about the grownups that were upset, she said 'snowflake'",
     },
     {
       no: '12',
@@ -217,7 +218,7 @@ const content = {
       title: 'The Header',
       credit: 'Arsenal 1, Chelsea 0',
       description:
-        'On her debut against Chelsea, Zoe outjumped Levi Colwill and Wesley Fofana to head home the winner. Both defenders have asked to see the replay.',
+        'On her debut against Chelsea, Zoe outjumped the defenders to head home the winner. Both defenders have conceded they had no chance against her.',
     },
     {
       no: '14',
@@ -225,36 +226,32 @@ const content = {
       title: 'The Final',
       credit: 'World Cup, vs. Lionel Messi',
       description:
-        'Zoe went toe to toe with Lionel Messi in the World Cup final and came away with the ball. Afterwards he asked to swap shirts. She asked for a snack.',
+        'Zoe subbed on for Spain in the World Cup final (the first American to play for Spain, long story), and went toe to toe with Messi and came away with the ball. Afterwards he asked to swap shirts.',
     },
   ],
   faq: [
     {
-      q: 'Wait — is this real?',
-      a: 'The family is real, the year is real, and Zoe really is that charming. The time travel is not. The album covers, the odd jobs and the big wave were all made with AI image and video tools.',
-    },
-    {
-      q: 'So is that actually Zoe?',
-      a: 'Yes and no. Every picture started from real photos of Zoe, which the AI used as a reference to put her into each scene. The face is hers; the motorcycle, the space station and the tiger cub are not.',
+      q: 'Wait, is this real?',
+      a: 'No. No of course it\'s not real',
     },
     {
       q: 'Did she really meet the Beatles / Magnus Carlsen / Lionel Messi?',
-      a: 'Sadly, no. Nobody on this page has met Zoe, endorsed her, or signed her to a youth contract. We hope they would be honoured.',
-    },
-    {
-      q: 'Who made it?',
-      a: 'We did, at the kitchen table, mostly after bedtime. A computer drew the pictures; we picked the ideas, wrote the jokes, threw out a lot of six-fingered hands, and edited the film.',
-    },
-    {
-      q: 'What about the real album covers?',
-      a: 'The originals belong to the artists and photographers who made them — open any cover full size and tap “The original” to see it. This is a family holiday card, not a record release, and nothing here is for sale.',
+      a: 'Sadly, no. Nobody on this page has met Zoe, endorsed her, or signed her to a youth contract. We know they would be honored.',
     },
     {
       q: 'Was a tiger cub harmed in the making of this card?',
-      a: 'No tigers, aeroplanes, bass guitars or cookie jars were harmed. One wooden spoon has not been seen since.',
+      a: 'No tigers, airplanes, bass guitars, data centers, or cookie jars were harmed.',
     },
     {
-      q: 'I’m still having Big Feelings. What do I do?',
+      q: 'I hate AI for reasons and now I\'m mad',
+      a: 'Well, I can\'t really help you, but maybe note that all of this was done on my local machine with local AI models with no data center usage. Maybe that helps?'
+    },
+    {
+      q: 'That didn\'t help, AI is going to end the world',
+      a: 'I don\'t think so personally. I haven\'t seen any evidence of AI maliciousness outside of fear-stoking reports that seem more like regulatory capture. It feels more like a classic attempt to "pull up the ladder behind you" and kill any future competition. If I\'m wrong and the world ends, feel free to let me know afterwards.'
+    },
+    {
+      q: 'I\’m still having Big Feelings. What do I do?',
       a: ['Not sure, but maybe ', { text: 'start here', href: 'https://youtu.be/VvoO9-L1KA4?t=606' }, '.'],
     },
   ],
