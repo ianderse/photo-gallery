@@ -25,7 +25,7 @@ const content = {
     runtime: '2:13',
   },
   intro:
-    'Recorded over one busy year. The artist, aged eighteen months, tours the greatest album covers ever made in a time-travelling stroller and still gets home in time for Christmas morning.',
+    'Recorded over one busy year. The artist, aged eighteen months, tours the greatest album covers ever made in a time-traveling stroller and still gets home in time for Christmas morning.',
   photos: [
     { src: '/2026/photos/real/snap-01.jpg', alt: 'Zoe on the front porch' },
     { src: '/2026/photos/real/snap-02.jpg', alt: 'Zoe in the playhouse' },
@@ -63,7 +63,7 @@ const content = {
       title: 'Abbey Road',
       credit: 'after The Beatles, 1969',
       description:
-        'Zoe stood in for Ringo, black suit and all. Ringo only found out when the album was released.',
+        'Zoe stood in for Ringo, black suit and all. Ringo only found out when the album came out.',
     },
     {
       no: '04',
@@ -99,7 +99,7 @@ const content = {
       title: 'Aladdin Sane',
       credit: 'after David Bowie, 1973',
       description:
-        'Zoe sat perfectly still for forty minutes while the lightning bolt was painted on, a personal best by roughly forty minutes.',
+        'Zoe sat still for forty minutes while the make-up artist painted on the lightning bolt, a personal best by roughly thirty-nine minutes.',
     },
     {
       no: '08',
@@ -108,7 +108,7 @@ const content = {
       title: 'Queen II',
       credit: 'after Queen, 1974',
       description:
-        "Zoe took Freddie's spot at the front, crossed her arms over her chest and gave the camera the stare. The other three had spent years perfecting that look. She got it on the first try, mostly because she inherited her Dad's moodiness.",
+        "Zoe took Freddie's spot at the front, crossed her arms over her chest and gave the camera the stare. The other three had spent years perfecting that look. She got it on the first try, mostly because she inherited Dad's moodiness.",
     },
     {
       no: '09',
@@ -117,7 +117,7 @@ const content = {
       title: 'Thriller',
       credit: 'after Michael Jackson, 1982',
       description:
-        'The tiger cub was asleep within ten minutes. Zoe, who has never once agreed to a nap, stayed awake for the whole shoot fueled purely by stubborness.',
+        'The tiger cub was asleep within ten minutes. Zoe, who has never agreed to a nap, stayed awake for the whole shoot out of pure stubbornness.',
     },
   ],
   sideB: [
@@ -128,7 +128,7 @@ const content = {
       title: 'Air Traffic Control',
       credit: 'the tower, evening shift',
       description:
-        'In November the FAA stopped every departure in the country for four hours and blamed some very old routers. Zoe took the next evening shift with a headset, a sippy cup and no routers at all, and cleared a whole squadron of paper airplanes for landing. All of them touched down safely, most of them on the runway.',
+        'In November the FAA stopped every departure in the country for four hours and blamed some old routers. Zoe took the next evening shift with a headset, a sippy cup and no routers at all, and cleared a whole squadron of paper airplanes for landing. All of them touched down safely, most of them on the runway.',
     },
     {
       no: 'B2',
@@ -146,7 +146,7 @@ const content = {
       title: 'The Warm-Up',
       credit: 'vs. Teddy, exhibition match',
       description:
-        'To prepare for the big game against Magnus Carlson, Zoe played her toughest regular opponent, Teddy. Teddy has never won a game, but he has never resigned one either.',
+        'To prepare for the big match against Magnus Carlsen, Zoe played her toughest regular opponent, Teddy. Teddy has never won a game, but he has never resigned one either.',
     },
     {
       no: 'B4',
@@ -155,7 +155,7 @@ const content = {
       title: 'The Championship',
       credit: 'vs. Magnus Carlsen',
       description:
-        'Then came the world number one. Zoe opened with a move nobody had seen before: she ate a pawn, throwing Magnus off his game and winning in dramatic fashion. Magnus has been thinking about it ever since.',
+        'Then came the world number one. Zoe opened with a move nobody had seen before: she ate a pawn and won. Magnus has been thinking about it ever since.',
     },
     {
       no: 'B5',
@@ -164,7 +164,7 @@ const content = {
       title: 'Opus for Pots and Pans',
       credit: 'conducted with a wooden spoon',
       description:
-        'Zoe led the kitchen percussion section through a ninety-second symphony in pots and pans. It received a standing ovation from the dog. The neighbours have asked that there be no encore.',
+        'Zoe led the kitchen percussion section through a ninety-second symphony in pots and pans. It received a standing ovation from the dog. The neighbors have asked that there be no encore.',
     },
     {
       no: 'B6',
@@ -191,7 +191,7 @@ const content = {
       title: 'The Cookie Job',
       credit: 'midnight, the kitchen',
       description:
-        'Zoe slipped quietly through the laser grid to reach the cookie jar. The getaway was clean, apart from the trail of crumbs leading straight to her crib.',
+        'Zoe slipped through the laser grid to reach the cookie jar. The getaway was clean, apart from the trail of crumbs leading straight to her crib.',
     },
   ],
   bonus: [
@@ -218,7 +218,7 @@ const content = {
       title: 'The Header',
       credit: 'Arsenal 1, Chelsea 0',
       description:
-        'On her debut against Chelsea, Zoe outjumped the defenders to head home the winner. Both defenders have conceded they had no chance against her.',
+        'On her debut against Chelsea, Zoe outjumped two defenders to head home the winner. Both have conceded they had no chance.',
     },
     {
       no: '14',
@@ -226,7 +226,7 @@ const content = {
       title: 'The Final',
       credit: 'World Cup, vs. Lionel Messi',
       description:
-        'Zoe subbed on for Spain in the World Cup final (the first American to play for Spain, long story), and went toe to toe with Messi and came away with the ball. Afterwards he asked to swap shirts.',
+        'Zoe subbed on for Spain in the World Cup final (the first American to play for Spain, long story), went toe to toe with Messi and came away with the ball. Afterwards he asked to swap shirts.',
     },
   ],
   faq: [
@@ -236,7 +236,7 @@ const content = {
     },
     {
       q: 'How was this done?',
-      a: 'I trained a local AI image model on a bunch of photos of Zoe, so it learned what she looks like. Then I described each scene in plain words, something like “a toddler in a white suit lying next to a tiger cub,” and it drew her into it. Most attempts came out weird (lots of extra fingers), so I made a bunch of each one and kept the best. A local video model turned the keepers into short clips, and I edited those together into the film.',
+      a: 'I trained a local AI image model on a bunch of photos of Zoe, so it learned what she looks like. Then I described each scene in plain words, something like “a toddler in a white suit lying next to a tiger cub,” and it drew her into it. Most attempts came out weird (lots of extra fingers), so I made several of each one and kept the best. A local video model turned the keepers into short clips, and I edited those together into the film.',
     },
     {
       q: 'Did she really meet the Beatles / Magnus Carlsen / Lionel Messi?',
