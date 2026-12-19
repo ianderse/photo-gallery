@@ -200,9 +200,9 @@ const content = {
       image: '/2026/photos/blue-wave.jpg',
       video: '/2026/clips/blue-wave.mp4',
       title: 'The Big Wave',
-      credit: 'live from the winter swell',
+      credit: 'live from the November swell',
       description:
-        "In early November, on a Tuesday, Zoe went surfing on a big blue wave. It came in much bigger than anyone had predicted and kept going! Zoe stood up on her first try and rode it all the way in. Asked about the grownups that were upset, she said 'snowflake'",
+        'On the first Tuesday in November, Zoe caught a big blue wave. Nobody predicted how big it would get. She rode it all the way in and asked to go again in two years.',
     },
     {
       no: '12',
