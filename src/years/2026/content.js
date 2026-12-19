@@ -81,7 +81,7 @@ const content = {
       title: 'London Calling',
       credit: 'after The Clash, 1979',
       description:
-        'Zoe smashed a bass guitar on stage, which is about as punk as a baby gets. Then she asked for another one.',
+        'Zoe smashed a bass guitar on stage, which is about as punk as a baby gets.',
     },
     {
       no: '06',
@@ -210,7 +210,7 @@ const content = {
       title: 'Signing Day',
       credit: 'Arsenal FC, number 9',
       description:
-        'Arsenal confirmed the signing of Zoe on a long-term youth contract. She will wear the number 9 shirt, and has already eaten part of the scarf.',
+        'Arsenal confirmed the signing of Zoe on a long-term youth contract. She will wear the number 9 shirt.',
     },
     {
       no: '13',
@@ -226,7 +226,7 @@ const content = {
       title: 'The Final',
       credit: 'World Cup, vs. Lionel Messi',
       description:
-        'Zoe subbed on for Spain in the World Cup final (the first American to play for Spain, long story), went toe to toe with Messi and came away with the ball. Afterwards he asked to swap shirts.',
+        'Zoe subbed on for Spain in the World Cup final (the first American to play for Spain, long story), went toe to toe with Messi and came away with the ball.',
     },
   ],
   faq: [
