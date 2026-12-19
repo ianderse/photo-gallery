@@ -25,7 +25,7 @@ const content = {
     runtime: '2:13',
   },
   intro:
-    'Recorded over one busy year. The artist, aged eighteen months, tours the greatest album covers ever made in a time-traveling stroller and still gets home in time for Christmas morning.',
+    'This year Zoe, who is nineteen months old, borrowed a stroller-turned-time-machine. She ended up on a lot of album covers.',
   photos: [
     { src: '/2026/photos/real/snap-01.jpg', alt: 'Zoe on the front porch' },
     { src: '/2026/photos/real/snap-02.jpg', alt: 'Zoe in the playhouse' },
@@ -255,7 +255,7 @@ const content = {
       a: 'I don\'t think it will, but if I\'m wrong, feel free to let me know afterwards.',
     },
     {
-      q: 'I\’m still having Big Feelings. What do I do?',
+      q: 'I’m still having Big Feelings. What do I do?',
       a: ['Not sure, but maybe ', { text: 'start here', href: 'https://youtu.be/VvoO9-L1KA4?t=606' }, '.'],
     },
   ],
