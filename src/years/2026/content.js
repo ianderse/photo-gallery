@@ -108,7 +108,7 @@ const content = {
       title: 'Queen II',
       credit: 'after Queen, 1974',
       description:
-        "Zoe took Freddie's spot at the front, crossed her arms over her chest and gave the camera the stare. The other three had spent years perfecting that look. She got it on the first try, mostly because she inherited her Dad's genetic moodiness.",
+        "Zoe took Freddie's spot at the front, crossed her arms over her chest and gave the camera the stare. The other three had spent years perfecting that look. She got it on the first try, mostly because she inherited her Dad's moodiness.",
     },
     {
       no: '09',
