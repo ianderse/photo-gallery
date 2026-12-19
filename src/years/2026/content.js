@@ -232,7 +232,7 @@ const content = {
   faq: [
     {
       q: 'Wait, is this real?',
-      a: 'No. No of course it\'s not real',
+      a: 'Nope. The baby is real. Everything else is make-believe.',
     },
     {
       q: 'How was this done?',
@@ -248,11 +248,11 @@ const content = {
     },
     {
       q: 'I hate AI for reasons and now I\'m mad',
-      a: 'Well, I can\'t really help you, but maybe note that all of this was done on my local machine with local AI models with no data center usage. Maybe that helps?'
+      a: 'That\'s fair, and you\'re allowed. If it helps, everything ran on one computer in our house, with no data centers involved. If it doesn\'t help, please write your complaint by hand and send it to us. Zoe will read it, eat it, and consider the matter closed.',
     },
     {
       q: 'That didn\'t help, AI is going to end the world',
-      a: 'I don\'t think so personally. I haven\'t seen any evidence of AI maliciousness outside of fear-stoking reports that seem more like regulatory capture. It feels more like a classic attempt to "pull up the ladder behind you" and kill any future competition. If I\'m wrong and the world ends, feel free to let me know afterwards.'
+      a: 'I don\'t think it will, but if I\'m wrong, feel free to let me know afterwards.',
     },
     {
       q: 'I\’m still having Big Feelings. What do I do?',
