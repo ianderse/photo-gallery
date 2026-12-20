@@ -251,6 +251,55 @@
   color: rgba(246, 236, 214, 0.85);
 }
 
+/* "Scroll for more" cue right under the film, so the rest of the page isn't missed on phones */
+.tm-hero__scroll {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.tm-hero__scroll a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--gold);
+  transition: color 0.2s;
+}
+
+.tm-hero__scroll a:hover,
+.tm-hero__scroll a:focus-visible {
+  color: var(--cream);
+}
+
+.tm-hero__scroll a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.tm-hero__scroll svg {
+  animation: tm-nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes tm-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-hero__scroll svg {
+    animation: none;
+  }
+}
+
 /* Link under the film to the AI FAQ at the bottom of the page */
 .tm-hero__faq {
   margin-top: 1.5rem;
@@ -282,6 +331,7 @@
 /* ---------- Snapshot strip (like 2025's image strip) ---------- */
 
 .tm-snaps {
+  scroll-margin-top: 0.5rem;
   background: var(--vinyl-2);
   padding: 1.25rem 0;
 }

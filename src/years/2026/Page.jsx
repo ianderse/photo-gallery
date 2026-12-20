@@ -115,6 +115,15 @@ function Hero() {
         <Film film={content.film} title={content.title} />
       </Motion.div>
 
+      <Motion.p className="tm-hero__scroll" variants={rise} initial="hidden" animate="show" custom={3.2}>
+        <a href="#more" onClick={jumpTo('more')}>
+          Scroll for the photos and liner notes
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 9l7 7 7-7" />
+          </svg>
+        </a>
+      </Motion.p>
+
       {content.faq?.length > 0 && (
         <Motion.p className="tm-hero__faq" variants={rise} initial="hidden" animate="show" custom={3.5}>
           <a href="#ai-faq" onClick={jumpTo('ai-faq')}>
@@ -134,7 +143,7 @@ function Hero() {
 function Snapshots({ photos, onOpen }) {
   const items = photos.length > 0 ? photos : Array.from({ length: 6 }, () => null);
   return (
-    <section className="tm-snaps" aria-label="Snapshots">
+    <section className="tm-snaps" id="more" aria-label="Snapshots">
       <div className="tm-snaps__strip">
         {items.map((photo, i) =>
           photo ? (
